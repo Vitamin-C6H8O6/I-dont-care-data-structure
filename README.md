@@ -73,6 +73,7 @@
 | `misc/lis.hpp` | 最长上升子序列 | [B3637 最长上升子序列](https://www.luogu.com.cn/problem/B3637) |
 | `misc/offline_dynamic_connectivity.hpp` | 线段树分治 + 回滚 DSU | [P2147 洞穴勘测](https://www.luogu.com.cn/problem/P2147)、[P5787 线段树分治](https://www.luogu.com.cn/problem/P5787) |
 | `misc/prefix_sum.hpp` | 一维 / 二维前缀和 | [P8218 求区间和](https://www.luogu.com.cn/problem/P8218)、[P2004 领地选择](https://www.luogu.com.cn/problem/P2004) |
+| `misc/segment_tree_dc.hpp` | 时间线段树分治骨架 | [P5787【模板】线段树分治](https://www.luogu.com.cn/problem/P5787) |
 
 ### string
 

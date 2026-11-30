@@ -4,6 +4,7 @@
 namespace vc {
 
 // Li Chao 树：维护直线 y = kx + b 在整数 x 上的最大值；O(log C)。
+// 查询前必须至少 add_line 一次。
 struct li_chao {
     struct line {
         long long k = 0, b = 0;
@@ -28,15 +29,14 @@ struct li_chao {
         add_line(0, xmin, xmax, {k, b, true});
     }
 
-    // 查询 x 处的最大值；没有直线时返回 NEG。
+    // 查询 x 处的最大值；要求至少插入过一条直线。
     long long query(long long x) const {
         assert(xmin <= x && x <= xmax);
+        assert(tr[0].ln.has); // 必须先 add_line
         return query(0, xmin, xmax, x);
     }
 
 private:
-    static constexpr long long NEG = std::numeric_limits<long long>::min() / 4;
-
     int new_node() {
         tr.emplace_back();
         return (int)tr.size() - 1;
@@ -66,7 +66,7 @@ private:
     }
 
     long long query(int p, long long l, long long r, long long x) const {
-        long long res = tr[p].ln.has ? tr[p].ln.eval(x) : NEG;
+        long long res = tr[p].ln.eval(x); // p 一定有直线
         if (l == r) return res;
         long long mid = l + (r - l) / 2;
         if (x <= mid && tr[p].l) res = std::max(res, query(tr[p].l, l, mid, x));

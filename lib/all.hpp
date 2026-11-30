@@ -32,6 +32,7 @@
 #include "misc/lis.hpp"
 #include "misc/offline_dynamic_connectivity.hpp"
 #include "misc/prefix_sum.hpp"
+#include "misc/segment_tree_dc.hpp"
 
 #include "string/aho_corasick.hpp"
 #include "string/hash.hpp"

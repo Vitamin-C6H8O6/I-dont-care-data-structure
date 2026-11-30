@@ -9,9 +9,9 @@ namespace vc {
 // 条件：path 顺序不保证，仅适合可交换 op。
 struct hld {
     int n; // 点数
-    std::vector<int> parent, depth; // 原树父节点、深度
-    std::vector<int> sz, heavy; // 子树大小、重儿子
-    std::vector<int> head, pos; // 链头、base 下标
+    std::vector<int> fa, dep; // 父节点、深度
+    std::vector<int> sz, son; // 子树大小、重儿子
+    std::vector<int> top, dfn; // 链头、dfs 序
 
     hld() = default;
 
@@ -22,61 +22,61 @@ struct hld {
     void init(const std::vector<std::vector<int>>& g, int root = 0) {
         n = (int)g.size();
         if (n == 0) return;
-        parent.assign(n, -1);
-        depth.assign(n, 0);
+        fa.assign(n, -1);
+        dep.assign(n, 0);
         sz.assign(n, 0);
-        heavy.assign(n, -1);
-        head.assign(n, 0);
-        pos.assign(n, 0);
+        son.assign(n, -1);
+        top.assign(n, 0);
+        dfn.assign(n, 0);
 
         auto dfs1 = [&](auto&& self, int u, int p) -> void {
-            parent[u] = p;
+            fa[u] = p;
             sz[u] = 1;
             for (int v : g[u]) {
                 if (v == p) continue;
-                depth[v] = depth[u] + 1;
+                dep[v] = dep[u] + 1;
                 self(self, v, u);
                 sz[u] += sz[v];
-                if (heavy[u] == -1 || sz[v] > sz[heavy[u]]) heavy[u] = v;
+                if (son[u] == -1 || sz[v] > sz[son[u]]) son[u] = v;
             }
         };
         dfs1(dfs1, root, -1);
 
         int timer = 0;
         auto dfs2 = [&](auto&& self, int u, int h) -> void {
-            head[u] = h;
-            pos[u] = timer++;
-            if (heavy[u] != -1) self(self, heavy[u], h);
+            top[u] = h;
+            dfn[u] = timer++;
+            if (son[u] != -1) self(self, son[u], h);
             for (int v : g[u])
-                if (v != parent[u] && v != heavy[u]) self(self, v, v);
+                if (v != fa[u] && v != son[u]) self(self, v, v);
         };
         dfs2(dfs2, root, root);
     }
 
     int lca(int u, int v) const {
-        while (head[u] != head[v]) {
-            if (depth[head[u]] < depth[head[v]]) std::swap(u, v);
-            u = parent[head[u]];
+        while (top[u] != top[v]) {
+            if (dep[top[u]] < dep[top[v]]) std::swap(u, v);
+            u = fa[top[u]];
         }
-        return depth[u] < depth[v] ? u : v;
+        return dep[u] < dep[v] ? u : v;
     }
 
     // 可交换 op 用的路径区间，顺序不重要。
     std::vector<std::pair<int, int>> path(int u, int v) const {
         std::vector<std::pair<int, int>> res;
-        while (head[u] != head[v]) {
-            if (depth[head[u]] < depth[head[v]]) std::swap(u, v);
-            res.push_back({pos[head[u]], pos[u] + 1});
-            u = parent[head[u]];
+        while (top[u] != top[v]) {
+            if (dep[top[u]] < dep[top[v]]) std::swap(u, v);
+            res.push_back({dfn[top[u]], dfn[u] + 1});
+            u = fa[top[u]];
         }
-        if (depth[u] > depth[v]) std::swap(u, v);
-        res.push_back({pos[u], pos[v] + 1});
+        if (dep[u] > dep[v]) std::swap(u, v);
+        res.push_back({dfn[u], dfn[v] + 1});
         return res;
     }
 
     // 子树对应区间 [l, r)。
     std::pair<int, int> subtree(int u) const {
-        return {pos[u], pos[u] + sz[u]};
+        return {dfn[u], dfn[u] + sz[u]};
     }
 };
 
