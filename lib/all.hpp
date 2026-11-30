@@ -44,7 +44,8 @@
 
 #include "graph/bellman_ford.hpp"
 #include "graph/bridges.hpp"
-#include "graph/centroid.hpp"
+#include "graph/centroid_static.hpp"
+#include "graph/centroid_tree.hpp"
 #include "graph/dijkstra.hpp"
 #include "graph/euler_path.hpp"
 #include "graph/floyd.hpp"

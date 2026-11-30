@@ -93,7 +93,8 @@
 |---|---|---|
 | `graph/bellman_ford.hpp` | Bellman-Ford、负环、差分约束 | [P3371 单源最短路（弱化版）](https://www.luogu.com.cn/problem/P3371)、[P3385 负环](https://www.luogu.com.cn/problem/P3385)、[P5960 差分约束](https://www.luogu.com.cn/problem/P5960) |
 | `graph/bridges.hpp` | 桥、割点 | [P3388【模板】割点](https://www.luogu.com.cn/problem/P3388)、[P1656 炸铁路](https://www.luogu.com.cn/problem/P1656) |
-| `graph/centroid.hpp` | 点分树骨架 | [P3806【模板】点分治1](https://www.luogu.com.cn/problem/P3806)、[P4178 Tree](https://www.luogu.com.cn/problem/P4178) |
+| `graph/centroid_static.hpp` | 静态点分治：`find_centroid` / `centroid_decompose` | [P3806【模板】点分治1](https://www.luogu.com.cn/problem/P3806)、[P4178 Tree](https://www.luogu.com.cn/problem/P4178) |
+| `graph/centroid_tree.hpp` | 点分树 `fa/dep/anc` | [P6329【模板】点分树 / 震波](https://www.luogu.com.cn/problem/P6329) |
 | `graph/dijkstra.hpp` | Dijkstra 最短路 | [P4779【模板】单源最短路径（标准版）](https://www.luogu.com.cn/problem/P4779) |
 | `graph/euler_path.hpp` | 欧拉路径 | [P7771【模板】欧拉路径](https://www.luogu.com.cn/problem/P7771)、[P2731 骑马修栅栏](https://www.luogu.com.cn/problem/P2731) |
 | `graph/floyd.hpp` | Floyd 全源最短路 | [B3647【模板】Floyd](https://www.luogu.com.cn/problem/B3647) |
@@ -124,7 +125,7 @@
 
 ## 说明
 
-- `graph/centroid.hpp` 只提供点分树骨架；P3806 / P4178 的路径统计需要自己写。
+- `graph/centroid_static.hpp` 提供质心/回调骨架，路径统计自己写；`graph/centroid_tree.hpp` 只提供点分树和祖先距离，动态数据结构自己写。
 - `ds/li_chao.hpp` 只支持整条直线；P4097 需要线段插入。
 - `ds/persistent_segtree.hpp` 是值域第 k 小版本；P3919 的持久化数组接口不同。
 - `misc/offline_dynamic_connectivity.hpp` 只维护连通性；P5787 的二分图判定需要带奇偶信息的回滚 DSU。
