@@ -1,40 +1,8 @@
 # vc 模板库
 
-个人 ICPC / Codeforces C++17 模板库。
+个人 ICPC / Codeforces C++17 模板库
 
-- 每个实现文件自包含，只依赖标准库，不 include 其他模板文件。
-- 只保留 `lib/all.hpp` 一个顶层聚合头；没有单文件转发头。
-- 平时写题直接 include 子目录文件，或本地调试时 include `lib/all.hpp`。
-- `iter/` 是迭代版参考，不进入 `all.hpp`，避免和递归版重定义。
-
-## 使用
-
-```cpp
-#include "lib/ds/segtree.hpp"
-#include "lib/graph/dijkstra.hpp"
-#include "lib/string/suffix_array.hpp"
-```
-
-本地调试可以：
-
-```cpp
-#include "lib/all.hpp"
-```
-
-`all.hpp` 不包含 `iter/`。不要同时 include 同一算法的递归版和迭代版，`vc::segtree` / `vc::scc` / `vc::two_sat` 会重定义。
-
-## 文件与练习
-
-“练习”一列是洛谷上对应的模板题或直接应用题。基础工具没有严格模板题，给了适合做编译/调试练习的题。
-
-### base
-
-| 文件 | 内容 | 洛谷练习 |
-|---|---|---|
-| `base/debug.hpp` | `dbg(...)` 调试输出 | [P1001 A+B Problem](https://www.luogu.com.cn/problem/P1001) |
-| `base/fast_io.hpp` | `fread/fwrite` 快速整数读写 | [P10815【模板】快速读入](https://www.luogu.com.cn/problem/P10815) |
-| `base/hash.hpp` | `splitmix64` / `custom_hash` | [P1102 A-B 数对](https://www.luogu.com.cn/problem/P1102) |
-| `base/int_utils.hpp` | `__int128`、`isqrt`、`floor_div` | [P1001 A+B Problem](https://www.luogu.com.cn/problem/P1001) |
+## 练习题
 
 ### ds
 
@@ -115,18 +83,3 @@
 |---|---|---|
 | `geometry/geometry.hpp` | 点、叉积、凸包、面积、线段交、点在多边形内 | [P2742【模板】二维凸包](https://www.luogu.com.cn/problem/P2742) |
 
-### iter（迭代版参考，不进入 all.hpp）
-
-| 文件 | 内容 | 洛谷练习 |
-|---|---|---|
-| `iter/segtree.hpp` | 迭代版线段树 | [P1531 I Hate It](https://www.luogu.com.cn/problem/P1531) |
-| `iter/scc.hpp` | 迭代版 SCC | [P3387【模板】缩点](https://www.luogu.com.cn/problem/P3387) |
-| `iter/two_sat.hpp` | 迭代版 2-SAT | [P4782【模板】2-SAT 问题](https://www.luogu.com.cn/problem/P4782) |
-
-## 说明
-
-- `graph/centroid_static.hpp` 提供质心/回调骨架，路径统计自己写；`graph/centroid_tree.hpp` 只提供点分树和祖先距离，动态数据结构自己写。
-- `ds/li_chao.hpp` 只支持整条直线；P4097 需要线段插入。
-- `ds/persistent_segtree.hpp` 是值域第 k 小版本；P3919 的持久化数组接口不同。
-- `misc/offline_dynamic_connectivity.hpp` 只维护连通性；P5787 的二分图判定需要带奇偶信息的回滚 DSU。
-- `base/debug.hpp`、`base/int_utils.hpp` 没有严格模板题，表里用 P1001 做编译/调试练习。
