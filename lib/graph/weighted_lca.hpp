@@ -24,6 +24,7 @@ struct weighted_lca {
     void init(const std::vector<std::vector<std::pair<int, T>>>& g, int root = 0) {
         n = (int)g.size();
         if (n == 0) return;
+        assert(0 <= root && root < n); // 根节点不能越界
         dep.assign(n, 0);
         root_dist.assign(n, T{});
         lg = std::__lg(n) + 1;
@@ -47,9 +48,10 @@ struct weighted_lca {
                     up[k][v] = up[k - 1][up[k - 1][v]];
     }
 
-    // 2^k 级祖先；越界返回 nullopt。
+    // k 级祖先；k < 0 或越界返回 nullopt。
     std::optional<int> kth_ancestor(int v, int k) const {
-        if (k > dep[v]) return std::nullopt;
+        assert(0 <= v && v < n); // 节点不能越界
+        if (k < 0 || k > dep[v]) return std::nullopt;
         for (int j = 0; k; ++j, k >>= 1)
             if (k & 1) v = up[j][v];
         return v;

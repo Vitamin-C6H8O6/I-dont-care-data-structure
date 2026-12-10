@@ -117,8 +117,9 @@ inline unsigned long long pollard_rho(unsigned long long n) {
     return mrp_detail::rho(n);
 }
 
-// 质因数分解（升序，含重数）；factorize(1) 返回空。
+// 质因数分解（升序，含重数）；要求 n >= 1，factorize(1) 返回空。
 inline std::vector<unsigned long long> factorize(unsigned long long n) {
+    assert(n >= 1); // 0 不能分解
     std::vector<unsigned long long> res;
     mrp_detail::factor(n, res);
     std::sort(res.begin(), res.end());
@@ -127,6 +128,7 @@ inline std::vector<unsigned long long> factorize(unsigned long long n) {
 
 // 最大质因子；要求 n >= 2。
 inline unsigned long long max_prime_factor(unsigned long long n) {
+    assert(n >= 2); // 至少有一个质因子
     auto f = factorize(n);
     return f.back();
 }

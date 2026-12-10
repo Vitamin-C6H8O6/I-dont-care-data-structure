@@ -3,6 +3,23 @@
 
 namespace vc {
 
+namespace geometry_detail {
+
+inline constexpr long double EPS = 1e-9L;
+
+template <class T>
+bool eq(T a, T b) {
+    if constexpr (std::is_floating_point_v<T>)
+        return std::fabs((long double)a - (long double)b) <= EPS;
+    else
+        return a == b;
+}
+
+} // namespace geometry_detail
+
+// 几何：2D 点/向量；point<long long> 的 dot/cross 用 __int128 防止溢出。
+// 浮点坐标（如 point_d）的几何判定使用 EPS = 1e-9。
+// point::operator< / == 保持精确比较，以保证 std::sort 等容器的严格弱序。
 template <class T>
 struct point {
     T x{}, y{};
@@ -21,9 +38,26 @@ struct point {
     bool operator==(const point& p) const { return x == p.x && y == p.y; }
 };
 
+// 返回 -1/0/1；浮点类型使用 EPS = 1e-9。
+template <class T>
+int sgn(T x) {
+    if constexpr (std::is_floating_point_v<T>) {
+        if (x > geometry_detail::EPS) return 1;
+        if (x < -geometry_detail::EPS) return -1;
+        return 0;
+    } else {
+        return (x > T{}) - (x < T{});
+    }
+}
+
 template <class T>
 T dot(point<T> a, point<T> b) {
     return a.x * b.x + a.y * b.y;
+}
+
+// 整数点积用 __int128，防止溢出。
+inline __int128 dot(point<long long> a, point<long long> b) {
+    return (__int128)a.x * b.x + (__int128)a.y * b.y;
 }
 
 // 二维叉积；point<long long> 返回 __int128。
@@ -43,7 +77,7 @@ auto cross(point<T> o, point<T> a, point<T> b) { // (a-o)×(b-o)，正数左转
 }
 
 template <class T>
-T norm2(point<T> a) {
+auto norm2(point<T> a) {
     return dot(a, a);
 }
 
@@ -52,18 +86,21 @@ T norm2(point<T> a) {
 template <class T>
 std::vector<point<T>> convex_hull(std::vector<point<T>> p) {
     std::sort(p.begin(), p.end());
-    p.erase(std::unique(p.begin(), p.end()), p.end());
+    p.erase(std::unique(p.begin(), p.end(), [](const point<T>& a, const point<T>& b) {
+                return geometry_detail::eq(a.x, b.x) && geometry_detail::eq(a.y, b.y);
+            }),
+            p.end());
     if ((int)p.size() <= 1) return p;
 
     std::vector<point<T>> h;
     for (auto pt : p) {
-        while (h.size() >= 2 && cross(h[h.size() - 2], h.back(), pt) <= 0)
+        while (h.size() >= 2 && sgn(cross(h[h.size() - 2], h.back(), pt)) <= 0)
             h.pop_back();
         h.push_back(pt);
     }
     int lower = (int)h.size();
     for (int i = (int)p.size() - 2; i >= 0; --i) {
-        while ((int)h.size() > lower && cross(h[h.size() - 2], h.back(), p[i]) <= 0)
+        while ((int)h.size() > lower && sgn(cross(h[h.size() - 2], h.back(), p[i])) <= 0)
             h.pop_back();
         h.push_back(p[i]);
     }
@@ -87,18 +124,10 @@ long double polygon_area(const std::vector<point<T>>& p) {
     return std::fabs((long double)area2(p)) / 2;
 }
 
-// 返回 -1/0/1。
-template <class T>
-int sgn(T x) {
-    return (x > T{}) - (x < T{});
-}
-
 // 点 p 是否在闭线段 ab 上（含端点）。
 template <class T>
 bool on_segment(point<T> a, point<T> b, point<T> p) {
-    if (sgn(cross(b - a, p - a)) != 0) return false;
-    return std::min(a.x, b.x) <= p.x && p.x <= std::max(a.x, b.x) &&
-           std::min(a.y, b.y) <= p.y && p.y <= std::max(a.y, b.y);
+    return sgn(cross(b - a, p - a)) == 0 && sgn(dot(a - p, b - p)) <= 0;
 }
 
 // 两条闭线段是否相交；端点接触、共线重叠都算相交。
@@ -116,6 +145,7 @@ bool segment_intersect(point<T> a, point<T> b, point<T> c, point<T> d) {
 }
 
 // 简单多边形；边界算内部；空多边形 false。
+// 整数坐标全程使用 __int128 叉积，无浮点误差。
 template <class T>
 bool point_in_polygon(point<T> p, const std::vector<point<T>>& poly) {
     int n = (int)poly.size();
@@ -124,10 +154,9 @@ bool point_in_polygon(point<T> p, const std::vector<point<T>>& poly) {
     for (int i = 0, j = n - 1; i < n; j = i++) {
         point<T> a = poly[i], b = poly[j];
         if (on_segment(a, b, p)) return true;
-        if ((a.y > p.y) != (b.y > p.y)) {
-            long double x = (long double)(b.x - a.x) * (p.y - a.y) /
-                                (b.y - a.y) + a.x;
-            if (p.x < x) in = !in;
+        if ((sgn(a.y - p.y) > 0) != (sgn(b.y - p.y) > 0)) {
+            if (sgn(a.y - b.y) > 0) std::swap(a, b);
+            if (sgn(cross(a, b, p)) > 0) in = !in;
         }
     }
     return in;

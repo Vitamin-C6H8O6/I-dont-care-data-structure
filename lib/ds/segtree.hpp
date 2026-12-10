@@ -31,14 +31,17 @@ struct segtree {
     }
 
     void set(int p, S x) { // 单点赋值
+        assert(0 <= p && p < n); // 下标不能越界
         set(1, 0, n, p, x);
     }
 
     S get(int p) const { // 单点取值
+        assert(0 <= p && p < n); // 下标不能越界
         return prod(p, p + 1);
     }
 
     S prod(int l, int r) const { // [l, r)
+        assert(0 <= l && r <= n); // 区间不能越界
         if (l >= r) return M::e();
         return prod(1, 0, n, l, r);
     }

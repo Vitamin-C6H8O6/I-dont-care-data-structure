@@ -1,7 +1,7 @@
 #pragma once
 #include <bits/stdc++.h>
 
-// 迭代版线段树，日常/比赛使用；主库 ds/segtree.hpp 是简洁递归版。
+// 迭代版线段树参考；主库 ds/segtree.hpp 是默认递归版。
 namespace vc {
 
 // 通用线段树：单点修改，区间查询。
@@ -36,16 +36,19 @@ struct segtree {
     }
 
     void set(int p, S x) {
+        assert(0 <= p && p < n); // 下标不能越界
         p += size;
         d[p] = x;
         while (p >>= 1) d[p] = M::op(d[p << 1], d[p << 1 | 1]);
     }
 
     S get(int p) const {
+        assert(0 <= p && p < n); // 下标不能越界
         return d[p + size];
     }
 
     S prod(int l, int r) const { // [l, r)
+        assert(0 <= l && r <= n); // 区间不能越界
         S sl = M::e(), sr = M::e();
         l += size;
         r += size;

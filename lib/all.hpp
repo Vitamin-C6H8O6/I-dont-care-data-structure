@@ -18,12 +18,16 @@
 #include "ds/treap.hpp"
 
 #include "math/comb.hpp"
+#include "math/counting.hpp"
 #include "math/crt.hpp"
 #include "math/exgcd.hpp"
+#include "math/fft.hpp"
+#include "math/fwt.hpp"
 #include "math/linear_basis.hpp"
 #include "math/matrix.hpp"
 #include "math/miller_rabin_pollard.hpp"
 #include "math/modint.hpp"
+#include "math/ntt.hpp"
 #include "math/sieve.hpp"
 
 #include "misc/binary_search.hpp"

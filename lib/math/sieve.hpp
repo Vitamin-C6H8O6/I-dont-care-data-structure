@@ -16,6 +16,7 @@ struct sieve {
     std::vector<int> mu; // 莫比乌斯函数
 
     explicit sieve(int n = 0) : spf(n + 1), phi(n + 1), mu(n + 1) {
+        assert(n >= 0); // 筛的范围不能为负
         if (n >= 1) phi[1] = mu[1] = 1;
         for (int i = 2; i <= n; ++i) {
             if (!spf[i]) {

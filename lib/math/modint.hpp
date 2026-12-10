@@ -83,6 +83,7 @@ struct modint {
     }
 
     mint pow(long long n) const {
+        assert(n >= 0); // 指数不能为负
         mint r = 1, x = *this;
         while (n) {
             if (n & 1) r *= x;
@@ -186,6 +187,7 @@ struct dynamic_modint {
     }
 
     mint pow(long long n) const {
+        assert(n >= 0); // 指数不能为负
         mint r = 1, x = *this;
         while (n) {
             if (n & 1) r *= x;

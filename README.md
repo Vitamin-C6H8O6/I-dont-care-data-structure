@@ -1,6 +1,6 @@
 # vc 模板库
 
-个人 ICPC / Codeforces C++17 模板库
+个人 ICPC / Codeforces C++20 模板库
 
 ## 练习题
 
@@ -22,13 +22,17 @@
 
 | 文件 | 内容 | 洛谷练习 |
 |---|---|---|
-| `math/comb.hpp` | 组合数、排列数 | [P1313 计算系数](https://www.luogu.com.cn/problem/P1313) |
+| `math/comb.hpp` | 组合数、排列数、可重组合、卡特兰数、Lucas 定理 | [P1313 计算系数](https://www.luogu.com.cn/problem/P1313)、[AT_abc021_d 多重ループ](https://www.luogu.com.cn/problem/AT_abc021_d)、[P1044 栈](https://www.luogu.com.cn/problem/P1044)、[P1641 生成字符串](https://www.luogu.com.cn/problem/P1641)、[P3807【模板】卢卡斯定理](https://www.luogu.com.cn/problem/P3807) |
+| `math/counting.hpp` | 第一/二类斯特林数表、贝尔数表 | [P4609 建筑师](https://www.luogu.com.cn/problem/P4609)、[P1287 盒子与球](https://www.luogu.com.cn/problem/P1287)、[CF932E Team Work](https://www.luogu.com.cn/problem/CF932E)、[CF568B Symmetric and Transitive](https://www.luogu.com.cn/problem/CF568B) |
 | `math/crt.hpp` | CRT / exCRT | [P1495【模板】中国剩余定理](https://www.luogu.com.cn/problem/P1495)、[P4777【模板】扩展中国剩余定理](https://www.luogu.com.cn/problem/P4777) |
 | `math/exgcd.hpp` | exgcd、模逆元、线性同余 | [P1082 同余方程](https://www.luogu.com.cn/problem/P1082) |
+| `math/fft.hpp` | FFT（非取模整数 / 实数卷积） | [P3803【模板】多项式乘法（FFT）](https://www.luogu.com.cn/problem/P3803)、[P1919【模板】高精度乘法](https://www.luogu.com.cn/problem/P1919) |
+| `math/fwt.hpp` | FWT（OR / AND / XOR 位运算卷积） | [P4717【模板】快速莫比乌斯/沃尔什变换](https://www.luogu.com.cn/problem/P4717) |
 | `math/linear_basis.hpp` | 异或线性基 | [P3812【模板】线性基](https://www.luogu.com.cn/problem/P3812) |
 | `math/matrix.hpp` | 矩阵乘法 / 快速幂 / 行列式 / 高斯消元 | [P3390【模板】矩阵快速幂](https://www.luogu.com.cn/problem/P3390)、[P3389【模板】高斯消元法](https://www.luogu.com.cn/problem/P3389)、[P7112【模板】行列式求值](https://www.luogu.com.cn/problem/P7112) |
 | `math/miller_rabin_pollard.hpp` | 64 位 Miller-Rabin / Pollard-Rho | [P4718【模板】Pollard-Rho](https://www.luogu.com.cn/problem/P4718) |
 | `math/modint.hpp` | 静态 / 动态模整数 | [P1226【模板】快速幂](https://www.luogu.com.cn/problem/P1226)、[P3811【模板】乘法逆元](https://www.luogu.com.cn/problem/P3811) |
+| `math/ntt.hpp` | NTT（998244353 / 三模任意模卷积 / 多项式连乘） | [P3803【模板】多项式乘法](https://www.luogu.com.cn/problem/P3803)、[P4245【模板】任意模数多项式乘法](https://www.luogu.com.cn/problem/P4245) |
 | `math/sieve.hpp` | 线性筛、phi、mu、因数分解 | [P3383【模板】线性筛素数](https://www.luogu.com.cn/problem/P3383) |
 
 ### misc

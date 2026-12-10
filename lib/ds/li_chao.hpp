@@ -3,7 +3,7 @@
 
 namespace vc {
 
-// Li Chao 树：维护直线 y = kx + b 在整数 x 上的最大值；O(log C)。
+// Li Chao 树：维护直线 y = kx + b 在闭区间 [l, r] 整数 x 上的最大值；O(log C)。
 // 查询前必须至少 add_line 一次。
 struct li_chao {
     struct line {
